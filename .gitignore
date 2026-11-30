@@ -24,6 +24,7 @@ venv/
 /Glaz/contour_screenshots/
 /Glaz/segment14_shift_screenshots/
 /tests/desktop-output/
+/.local-data/automation-learning/
 /diagram_output.png
 /kolos_graph.html
 /kolos_graph.data.js
