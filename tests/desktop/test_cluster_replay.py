@@ -137,8 +137,8 @@ class ClusterReplayTests(unittest.TestCase):
         script = ('import json,sys,os; from pathlib import Path; '
                   'from kolos_states.cluster_replay.controllers import trial; '
                   'p=Path(sys.argv[1]); '
-                  'r=trial(json.loads((p/"case.json").read_text()),"clean","kolos",'
-                  'json.loads((p/"learned.json").read_text()),layout=7); '
+                  'r=trial(json.loads((p/"case.json").read_text(encoding="utf-8")),"clean","kolos",'
+                  'json.loads((p/"learned.json").read_text(encoding="utf-8")),layout=7); '
                   'print(json.dumps({"pid":os.getpid(),"row":r}))')
         result = json.loads(subprocess.check_output([sys.executable, '-B', '-c', script, str(directory)],
                             cwd=Path(__file__).resolve().parents[2], text=True))
