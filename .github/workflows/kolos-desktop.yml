@@ -28,8 +28,8 @@ jobs:
         with:
           node-version: '22'
       - run: python -m compileall -q Glaz kolos_states
-      - name: Install cross-platform vision dependencies for desktop unit tests
-        run: python -m pip install -r Glaz/requirements.txt
+      - name: Install dependencies for desktop unit tests
+        run: python -m pip install -r Glaz/requirements.txt pytest
       - name: Four original + six goal scenarios, per-tick parity and safe boundaries
         run: python -m unittest discover -s tests/desktop -v
       - name: Native selftest without desktop I/O
