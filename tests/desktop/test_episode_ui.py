@@ -42,7 +42,7 @@ class EpisodeDialogWindowsTests(unittest.TestCase):
                 atomic_json(Path(directory)/'status.json', dict(session='dialog-test', episodeObjects=world.observe()['objects'],
                             episodeRecording=True, episodeRecordedCount=1, episodeSlots=['v0']))
                 app = SimpleNamespace(root=root, _engine_var=tk.StringVar(value='Состояния и цели (ПК)'),
-                                      _states_bridge=SimpleNamespace(path=Path(directory),session='dialog-test'),
+                                      _states_bridge=SimpleNamespace(enabled=True,path=Path(directory),session='dialog-test'),
                                       _states_send=commands.append)
                 with patch('uiautomation.GetRootControl', return_value=SimpleNamespace(GetChildren=lambda: [])):
                     win = show(app)
