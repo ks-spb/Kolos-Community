@@ -302,14 +302,22 @@ class StudioTkTests(unittest.TestCase):
         ratio=a._terminal_host.winfo_height()/a._vertical_pane.winfo_height()
         self.assertGreater(ratio,.45);self.assertLess(ratio,.55)
         self.controller.send_line.assert_not_called();self.capture.start.assert_not_called()
-    def test_engine_switch_revokes_startup_permission(self):
-        a=self.app
-        a._engine_var.set('Legacy v4');a._switch_engine()
-        self.controller.stop.assert_called_once();self.assertEqual(self.controller.start.call_args.kwargs['engine'],'legacy')
-        self.assertFalse(a._states_allow.get());self.assertFalse(a._states_bridge.allow_live)
-        a._engine_var.set('Состояния и цели (ПК)');a._switch_engine()
-        self.assertEqual(self.controller.start.call_args.kwargs['engine'],'states')
-        self.assertFalse(a._states_allow.get());self.assertFalse(a._states_bridge.allow_live)
+    def test_engine_restart_revokes_startup_permission_and_keeps_states_only(self):
+        from kolos_states.ipc import read_json
+        a = self.app
+        self.assertTrue(a._states_bridge.allow_live)
+        self.controller.reset_mock()
+        a._engine_var.set('Legacy v4')  # A stale mode must not start the retired engine.
+        a._switch_engine()
+        self.controller.stop.assert_called_once()
+        self.controller.start.assert_called_once()
+        self.assertEqual(self.controller.start.call_args.kwargs['engine'], 'states')
+        self.assertEqual(a._engine_var.get(), 'Состояния и цели (ПК)')
+        self.assertFalse(a._states_allow.get())
+        self.assertFalse(a._states_bridge.allow_live)
+        permission = read_json(a._states_bridge.path/'permission.json')
+        self.assertEqual(permission['session'], a._states_bridge.session)
+        self.assertFalse(permission['live'])
 
     def test_active_tools_menu_opens_visual_teacher_and_its_help(self) -> None:
         """Exercise the actual Studio menu, not the overridden classic builder."""
